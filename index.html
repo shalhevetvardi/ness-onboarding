@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>חבילת ההעברה — מערכת התוכן של NESS</title>
+<meta name="description" content="המדריך השלם להעברת מערכת התוכן הרב-סוכנית של NESS אל נסיה — מאפס עד באוויר, בסגנון של NESS." />
+<meta name="robots" content="noindex, nofollow" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --pink:        #EC4899;
+    --pink-deep:   #DB2777;
+    --pink-soft:   #FBD0E0;
+    --pink-mist:   #FDF2F5;
+    --teal:        #5DD5C4;
+    --teal-soft:   #B8EEE5;
+    --teal-mist:   #ECFBF8;
+    --text:        #1F2A37;
+    --text-soft:   #4B5563;
+    --bg:          #FFFFFF;
+    --canvas:      #FFF7FA;
+    --amber:       #F59E0B;
+    --amber-mist:  #FEF6E7;
+    --amber-deep:  #C2700A;
+    --green:       #10B981;
+    --green-mist:  #E9F9F2;
+    --green-deep:  #047857;
+    --teal-deep:   #0E9488;
+    --ink:         #14222B;
+    --shadow-card: 0 10px 30px -10px rgba(236, 72, 153, 0.25);
+    --shadow-cta:  0 8px 24px rgba(219, 39, 119, 0.35);
+    --radius:      20px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Heebo', 'Assistant', system-ui, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .container { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3, h4 { font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; color: var(--text); }
+  h2 { font-size: clamp(26px, 3.4vw, 38px); margin-bottom: 14px; }
+  h3 { font-size: clamp(20px, 2.2vw, 26px); margin: 0 0 12px; }
+  h4 { font-size: 18px; }
+  p  { font-size: 17px; color: var(--text-soft); margin: 0 0 14px; }
+  a  { color: var(--pink-deep); }
+  strong { color: var(--text); font-weight: 700; }
+
+  .accent { color: var(--pink-deep); font-weight: 800; }
+  .underline-soft { background: linear-gradient(180deg, transparent 70%, var(--teal-soft) 70%); padding: 0 4px; }
+  .eyebrow {
+    display: inline-block; background: var(--pink-mist); color: var(--pink-deep);
+    font-weight: 800; font-size: 13px; padding: 5px 14px; border-radius: 999px;
+    margin-bottom: 14px; letter-spacing: 0.02em;
+  }
+
+  /* ---------- nav ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--pink-mist);
+  }
+  .nav__inner { max-width: 1100px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .nav__brand { font-weight: 900; font-size: 22px; color: var(--pink-deep); cursor: pointer; letter-spacing: 0.03em; display: flex; align-items: center; gap: 8px; }
+  .nav__brand small { font-weight: 600; font-size: 13px; color: var(--text-soft); letter-spacing: 0; }
+  .nav__links { display: flex; gap: 6px; flex-wrap: wrap; margin-inline-start: auto; }
+  .nav__link {
+    padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 15px;
+    color: var(--text-soft); background: transparent; border: none; cursor: pointer;
+    transition: all 0.2s ease; font-family: inherit;
+  }
+  .nav__link:hover { background: var(--pink-mist); color: var(--pink-deep); }
+  .nav__link.active { background: var(--pink-deep); color: #fff; }
+
+  /* ---------- pages ---------- */
+  .page { display: none; }
+  .page.active { display: block; animation: fade 0.4s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  section { padding: 54px 0; position: relative; }
+  .section--soft { background: var(--canvas); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    background: radial-gradient(circle at 50% 45%, var(--pink) 0%, var(--pink-deep) 62%, #B91C5C 100%);
+    padding: 84px 0 96px; text-align: center; overflow: hidden; position: relative;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-radial-gradient(circle at 50% 45%,
+      transparent 0, transparent 80px, rgba(255,255,255,0.05) 80px, rgba(255,255,255,0.05) 81px);
+  }
+  .hero__inner { position: relative; z-index: 2; }
+  .hero h1 { color: #fff; font-size: clamp(34px, 5vw, 60px); font-weight: 900; margin-bottom: 18px; }
+  .hero p { color: rgba(255,255,255,0.92); font-size: clamp(17px, 1.6vw, 21px); max-width: 620px; margin: 0 auto 28px; }
+  .hero__sub { color: rgba(255,255,255,0.82); font-size: 15px; max-width: 560px; margin: 22px auto 0; }
+
+  /* ---------- cta ---------- */
+  .cta {
+    display: inline-flex; align-items: center; gap: 12px; padding: 15px 34px;
+    background: var(--pink-deep); color: #fff; font-size: 18px; font-weight: 700;
+    border-radius: 999px; border: 2px solid transparent; text-decoration: none;
+    transition: all 0.25s ease; box-shadow: var(--shadow-cta); cursor: pointer; font-family: inherit;
+  }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(219,39,119,0.45); }
+  .cta--white { background: #fff; color: var(--pink-deep); }
+  .cta--white:hover { box-shadow: 0 12px 30px rgba(0,0,0,0.18); }
+  .cta__arrow { transition: transform 0.25s ease; }
+  .cta:hover .cta__arrow { transform: translateX(-6px); }
+
+  /* ---------- wave ---------- */
+  .wave { display: block; width: 100%; height: 54px; }
+
+  /* ---------- diagrams ---------- */
+  .flow {
+    display: flex; align-items: stretch; justify-content: center; gap: 14px; flex-wrap: wrap;
+    background: var(--pink-mist); border-radius: 24px; padding: 28px;
+  }
+  .flow__node {
+    flex: 1 1 240px; max-width: 330px; background: #fff; border: 2px solid var(--pink-soft);
+    border-radius: 18px; padding: 20px; text-align: center; box-shadow: var(--shadow-card);
+  }
+  .flow__node--bus { border-color: var(--teal); background: var(--teal-mist); }
+  .flow__icon { font-size: 34px; margin-bottom: 8px; }
+  .flow__node h4 { font-size: 19px; margin-bottom: 6px; }
+  .flow__node p { font-size: 14px; margin: 0 0 10px; }
+  .flow__tags { display: flex; flex-direction: column; gap: 6px; }
+  .flow__tag { background: var(--pink-mist); border-radius: 8px; padding: 6px 8px; font-size: 13px; font-weight: 600; color: var(--text); font-family: ui-monospace, monospace; direction: ltr; }
+  .flow__node--bus .flow__tag { background: #fff; }
+  .flow__link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-width: 90px; color: var(--pink-deep); font-weight: 700; font-size: 14px; }
+  .flow__link span { white-space: nowrap; }
+  .flow__down { text-align: center; font-size: 30px; color: var(--pink-deep); margin: 8px 0; }
+  .flow__banner {
+    background: var(--pink-deep); color: #fff; text-align: center; font-weight: 800;
+    font-size: 18px; padding: 16px 20px; border-radius: 16px; box-shadow: var(--shadow-cta);
+  }
+
+  /* fan-in / fan-out diagram (producers -> bus -> spokes) */
+  .fan { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; background: var(--pink-mist); border-radius: 24px; padding: 26px; }
+  .fan__col { display: flex; flex-direction: column; gap: 10px; }
+  .fan__label { font-weight: 800; color: var(--pink-deep); font-size: 14px; text-align: center; }
+  .fan__item { background: #fff; border: 1.5px solid var(--pink-soft); border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: 14px; text-align: center; box-shadow: 0 6px 16px -8px rgba(236,72,153,0.3); }
+  .fan__item small { display: block; font-weight: 500; color: var(--text-soft); font-size: 12px; margin-top: 2px; }
+  .fan__bus { background: var(--teal-mist); border: 2px solid var(--teal); border-radius: 16px; padding: 16px 18px; font-weight: 800; font-size: 16px; text-align: center; min-width: 130px; }
+  .fan__bus small { display: block; font-weight: 500; color: var(--text-soft); font-size: 11.5px; margin-top: 4px; font-family: ui-monospace, monospace; direction: ltr; }
+  .fan__sep { font-size: 26px; color: var(--pink-deep); font-weight: 800; }
+  .fan__note { text-align: center; font-weight: 700; color: var(--text); margin-top: 16px; font-size: 15px; }
+
+  /* horizontal chain */
+  .chain { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; background: var(--canvas); border: 1px solid var(--pink-mist); border-radius: 20px; padding: 24px; }
+  .chain__step { background: #fff; border: 2px solid var(--pink-soft); border-radius: 14px; padding: 14px 16px; font-weight: 700; font-size: 15px; text-align: center; min-width: 140px; box-shadow: 0 6px 18px -8px rgba(236,72,153,0.3); }
+  .chain__step small { display: block; font-weight: 500; color: var(--text-soft); font-size: 12.5px; margin-top: 3px; }
+  .chain__sep { font-size: 22px; color: var(--pink-deep); font-weight: 800; }
+
+  /* ---------- cards ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+  .prereq { background: #fff; border: 1px solid var(--pink-mist); border-radius: 18px; padding: 22px; box-shadow: var(--shadow-card); transition: transform 0.2s ease; }
+  .prereq:hover { transform: translateY(-4px); }
+  .prereq__icon { font-size: 30px; margin-bottom: 10px; }
+  .prereq h4 { margin-bottom: 6px; }
+  .prereq p { font-size: 15px; margin: 0; }
+
+  /* ---------- stage / journey cards ---------- */
+  .stages { counter-reset: stage; display: flex; flex-direction: column; gap: 16px; }
+  .stage {
+    position: relative; background: #fff; border: 2px solid var(--pink-mist); border-radius: 18px;
+    padding: 22px 24px; padding-inline-start: 84px; cursor: pointer; transition: all 0.2s ease; text-align: start;
+  }
+  .stage:hover { border-color: var(--pink-soft); transform: translateX(-4px); box-shadow: var(--shadow-card); }
+  .stage::before {
+    counter-increment: stage; content: counter(stage); position: absolute; top: 50%; transform: translateY(-50%);
+    inset-inline-start: 22px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--pink), var(--pink-deep)); color: #fff; font-weight: 800; font-size: 20px;
+    border-radius: 50%; box-shadow: var(--shadow-cta);
+  }
+  .stage h4 { font-size: 19px; margin-bottom: 4px; }
+  .stage p { margin: 0; font-size: 15px; }
+  .stage__go { position: absolute; top: 50%; transform: translateY(-50%); inset-inline-end: 22px; color: var(--pink-deep); font-weight: 800; font-size: 22px; }
+
+  /* ---------- callouts ---------- */
+  .note { display: flex; gap: 12px; align-items: flex-start; background: var(--canvas); border-inline-start: 4px solid var(--pink-deep); border-radius: 12px; padding: 14px 16px; margin: 16px 0; }
+  .note__icon { font-size: 20px; line-height: 1.5; flex-shrink: 0; }
+  .note__body { font-size: 15.5px; color: var(--text-soft); }
+  .note__body strong { color: var(--text); }
+  .note__body :last-child { margin-bottom: 0; }
+  .note--tip  { background: var(--teal-mist);  border-color: var(--teal); }
+  .note--warn { background: var(--amber-mist); border-color: var(--amber); }
+  .note--ok   { background: var(--green-mist); border-color: var(--green); }
+  .note--key  { background: var(--pink-mist);  border-color: var(--pink-deep); }
+  .note--info { background: #F3F4F6;           border-color: #9CA3AF; }
+
+  /* ---------- command blocks ---------- */
+  .cmd { position: relative; background: var(--ink); border-radius: 12px; margin: 14px 0; overflow: hidden; direction: ltr; }
+  .cmd pre { margin: 0; padding: 16px 56px 16px 18px; overflow-x: auto; direction: ltr; text-align: left; }
+  .cmd code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 14.5px; color: #E8FBF7; white-space: pre; }
+  .cmd__copy {
+    position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,0.12); color: #fff;
+    border: none; border-radius: 8px; padding: 5px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+    font-family: inherit; transition: background 0.2s ease; z-index: 2;
+  }
+  .cmd__copy:hover { background: var(--pink-deep); }
+  .cmd__copy.copied { background: var(--green); }
+
+  /* ---------- tables ---------- */
+  .tbl { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 15px; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-card); }
+  .tbl th { background: var(--pink-deep); color: #fff; font-weight: 700; padding: 12px 14px; text-align: start; font-size: 14.5px; }
+  .tbl td { padding: 11px 14px; border-top: 1px solid var(--pink-mist); color: var(--text-soft); vertical-align: top; }
+  .tbl tr:nth-child(even) td { background: var(--canvas); }
+  .tbl code { font-family: ui-monospace, monospace; background: var(--pink-mist); padding: 2px 6px; border-radius: 6px; font-size: 13px; color: var(--pink-deep); direction: ltr; display: inline-block; }
+
+  /* inline code */
+  code.ic { font-family: ui-monospace, monospace; background: var(--pink-mist); color: var(--pink-deep); padding: 2px 6px; border-radius: 6px; font-size: 0.92em; direction: ltr; display: inline-block; }
+
+  /* ---------- prompts ---------- */
+  .prompt { background: #fff; border: 2px solid var(--pink-soft); border-radius: 18px; margin: 18px 0; overflow: hidden; box-shadow: var(--shadow-card); }
+  .prompt__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--pink-mist); padding: 12px 18px; flex-wrap: wrap; }
+  .prompt__title { font-weight: 800; color: var(--pink-deep); font-size: 16px; }
+  .prompt__copy { background: var(--pink-deep); color: #fff; border: none; border-radius: 999px; padding: 8px 18px; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.2s ease; }
+  .prompt__copy:hover { transform: translateY(-1px); box-shadow: var(--shadow-cta); }
+  .prompt__copy.copied { background: var(--green); }
+  .prompt pre { margin: 0; padding: 18px 20px; white-space: pre-wrap; word-break: break-word; font-family: 'Heebo', sans-serif; font-size: 15px; line-height: 1.75; color: var(--text); direction: rtl; text-align: start; }
+
+  /* ---------- content blocks ---------- */
+  .page-head { background: linear-gradient(135deg, var(--pink-mist), var(--teal-mist)); padding: 50px 0 42px; border-bottom: 1px solid var(--pink-mist); }
+  .page-head .eyebrow { background: #fff; }
+  .page-head h1 { font-size: clamp(28px, 4vw, 44px); font-weight: 900; margin-bottom: 12px; }
+  .page-head p { font-size: 18px; max-width: 700px; }
+  .page-body { padding: 42px 0 64px; }
+  .part { margin-top: 36px; }
+  .part:first-child { margin-top: 0; }
+  .lead { font-size: 19px; color: var(--text-soft); max-width: 740px; }
+  ul.bullets, ol.bullets { margin: 12px 0; padding-inline-start: 22px; }
+  ul.bullets li, ol.bullets li { font-size: 16px; color: var(--text-soft); margin-bottom: 9px; }
+  ul.bullets li strong, ol.bullets li strong { color: var(--text); }
+  .checklist { list-style: none; padding: 0; margin: 14px 0; }
+  .checklist li { position: relative; padding-inline-start: 30px; margin-bottom: 11px; font-size: 16px; color: var(--text-soft); }
+  .checklist li strong { color: var(--text); }
+  .checklist li::before { content: '\2610'; position: absolute; inset-inline-start: 0; color: var(--pink-deep); font-size: 19px; font-weight: 700; top: -1px; }
+  .divider { height: 1px; background: var(--pink-mist); margin: 36px 0; border: none; }
+
+  /* pager */
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 44px; flex-wrap: wrap; }
+  .pager button { background: #fff; border: 2px solid var(--pink-soft); border-radius: 14px; padding: 14px 20px; font-weight: 700; font-size: 15px; color: var(--pink-deep); cursor: pointer; font-family: inherit; transition: all 0.2s ease; }
+  .pager button:hover { background: var(--pink-mist); transform: translateY(-2px); }
+  .pager button:disabled { opacity: 0; pointer-events: none; }
+
+  /* ---------- journey map (air-page overview) ---------- */
+  .jmap { display: grid; grid-template-columns: repeat(auto-fit, minmax(212px, 1fr)); gap: 14px; margin: 8px 0 4px; }
+  .jmap__p {
+    position: relative; background: #fff; border: 1.5px solid var(--pink-mist);
+    border-top: 4px solid var(--accent); border-radius: 16px; padding: 15px 17px;
+    cursor: pointer; transition: all 0.2s ease; text-align: start;
+  }
+  .jmap__p:hover { transform: translateY(-3px); box-shadow: var(--shadow-card); border-color: var(--pink-soft); }
+  .jmap__p:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .jmap__k { font-weight: 900; font-size: 12.5px; color: var(--accent); letter-spacing: 0.05em; }
+  .jmap__p h4 { font-size: 16px; margin: 3px 0 10px; }
+  .jmap__p ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .jmap__p li { font-size: 13.5px; color: var(--text-soft); display: flex; gap: 8px; align-items: center; }
+  .jmap__p li b {
+    flex-shrink: 0; width: 19px; height: 19px; border-radius: 50%; background: var(--accent-mist);
+    color: var(--accent); font-weight: 800; font-size: 11px; display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  /* ---------- step tools (expand / collapse all) ---------- */
+  .step-tools { display: flex; gap: 10px; align-items: center; margin: 18px 0 2px; }
+  .step-tools span { font-size: 13.5px; color: var(--text-soft); margin-inline-end: 2px; }
+  .step-tools button {
+    background: #fff; border: 1.5px solid var(--pink-soft); color: var(--pink-deep);
+    border-radius: 999px; padding: 6px 15px; font-weight: 700; font-size: 13.5px; cursor: pointer;
+    font-family: inherit; transition: all 0.2s ease;
+  }
+  .step-tools button:hover { background: var(--pink-mist); }
+
+  /* ---------- phase groups ---------- */
+  .phase { margin-top: 34px; scroll-margin-top: 74px; }
+  .phase__head { display: flex; align-items: center; gap: 13px; margin-bottom: 16px; }
+  .phase__k {
+    flex-shrink: 0; width: 40px; height: 40px; border-radius: 13px; background: var(--accent); color: #fff;
+    font-weight: 900; font-size: 19px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 20px -8px var(--accent);
+  }
+  .phase__t h3 { margin: 0; font-size: 21px; line-height: 1.15; }
+  .phase__t span { font-size: 14px; color: var(--text-soft); font-weight: 600; }
+  .phase__steps { display: flex; flex-direction: column; gap: 12px; }
+
+  /* ---------- collapsible step cards ---------- */
+  .step {
+    background: #fff; border: 1.5px solid var(--pink-mist); border-radius: 16px; overflow: hidden;
+    box-shadow: 0 6px 20px -15px rgba(31,42,55,0.3); transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .step:hover { border-color: var(--pink-soft); }
+  .step.open { box-shadow: var(--shadow-card); border-color: var(--pink-soft); }
+  .step--muted { border-style: dashed; }
+  .step__head {
+    display: flex; align-items: center; gap: 14px; width: 100%; background: none; border: none;
+    padding: 15px 18px; cursor: pointer; font-family: inherit; text-align: start; transition: background 0.15s ease;
+  }
+  .step__head:hover { background: var(--accent-mist); }
+  .step__num {
+    flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #fff;
+    font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center;
+  }
+  .step__meta { flex: 1; min-width: 0; }
+  .step__title { display: block; font-weight: 800; font-size: 18px; color: var(--text); }
+  .step__lead { display: block; font-size: 14.5px; color: var(--text-soft); margin-top: 1px; }
+  .step__chev { flex-shrink: 0; color: var(--accent); font-size: 14px; transition: transform 0.25s ease; }
+  .step.open .step__chev { transform: rotate(180deg); }
+  .step__body { display: none; padding: 2px 22px 24px; border-top: 1px solid var(--pink-mist); margin-top: -1px; }
+  .step.open .step__body { display: block; animation: fade 0.3s ease; }
+  .step__body > :first-child { margin-top: 14px; }
+  .step__body h4 { margin-top: 4px; }
+
+  /* ---------- footer ---------- */
+  .foot { background: var(--text); color: rgba(255,255,255,0.85); text-align: center; padding: 40px 24px; }
+  .foot__logo { font-weight: 900; font-size: 22px; color: #fff; margin-bottom: 8px; letter-spacing: 0.03em; }
+  .foot p { color: rgba(255,255,255,0.7); font-size: 14px; margin: 0; }
+
+  @media (max-width: 640px) {
+    section { padding: 40px 0; }
+    .nav__links { width: 100%; justify-content: flex-start; margin-inline-start: 0; }
+    .nav__brand small { display: none; }
+    .stage { padding-inline-start: 76px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <div class="nav__brand" onclick="showPage('home')">NESS <small>חבילת ההעברה</small></div>
+    <div class="nav__links">
+      <button class="nav__link" data-page="home"    onclick="showPage('home')">בית</button>
+      <button class="nav__link" data-page="air"     onclick="showPage('air')">מאפס עד באוויר</button>
+      <button class="nav__link" data-page="full"    onclick="showPage('full')">המדריך המלא</button>
+      <button class="nav__link" data-page="git"     onclick="showPage('git')">Git מאפס</button>
+      <button class="nav__link" data-page="prompts" onclick="showPage('prompts')">פרומפטים</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============================================================= HOME -->
+<section id="page-home" class="page active">
+
+  <div class="hero">
+    <div class="hero__inner container">
+      <h1>שלום נסיה 👋</h1>
+      <p>זו החבילה שמעבירה אלייך את <span class="underline-soft">מערכת התוכן של NESS</span> — מ"אין לי כלום" ועד "המערכת עובדת אצלי במלואה".</p>
+      <button class="cta cta--white" onclick="showPage('air')">להתחיל מאפס <span class="cta__arrow">&#9664;</span></button>
+      <p class="hero__sub">את לא צריכה להיות מתכנתת. את צריכה לדעת מה את רוצה — ויש לך שני עוזרי AI (אליאב ומעיין) שיעשו איתך את הטכני.</p>
+    </div>
+  </div>
+
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,30 C360,60 720,0 1080,30 C1260,45 1380,15 1440,30 L1440,60 L0,60 Z" fill="#FFFFFF"/>
+  </svg>
+
+  <!-- what is it -->
+  <section>
+    <div class="container">
+      <span class="eyebrow">תמונה אחת</span>
+      <h2>המערכת היא שני דברים שעובדים יחד</h2>
+      <p class="lead">הכול רץ <strong>על המחשב שלך</strong> — בדיוק כמו אצל שלהבת. הסוכנים מכינים טיוטות, הממשק מציג לך אותן לאישור, ואת מאשרת ושולחת.</p>
+
+      <div class="flow" style="margin-top:24px;">
+        <div class="flow__node flow__node--you">
+          <div class="flow__icon">&#128187;</div>
+          <h4>המחשב שלך</h4>
+          <p>הסוכנים + הממשק רצים כאן</p>
+          <div class="flow__tags">
+            <span class="flow__tag">הסוכנים מכינים טיוטות</span>
+            <span class="flow__tag">הממשק מציג לאישור</span>
+          </div>
+        </div>
+        <div class="flow__link">
+          <span>כותב &#9664;</span>
+          <span>&#9654; קורא</span>
+        </div>
+        <div class="flow__node flow__node--bus">
+          <div class="flow__icon">&#128451;</div>
+          <h4>Airtable</h4>
+          <p>המאגר המשותף (בחשבון שלך)</p>
+          <div class="flow__tags">
+            <span class="flow__tag">weekly_topics</span>
+            <span class="flow__tag">drafts</span>
+            <span class="flow__tag">clients</span>
+          </div>
+        </div>
+      </div>
+      <div class="flow__down">&#9660;</div>
+      <div class="flow__banner">בן אדם מאשר ושולח — תמיד</div>
+
+      <div class="note note--key" style="margin-top:24px;">
+        <span class="note__icon">&#128273;</span>
+        <div class="note__body"><strong>הכלל שלא משתנה לעולם:</strong> הכול עובד במצב <strong>טיוטה בלבד</strong>. שום דבר לא נשלח לבד. בן אדם תמיד מאשר ושולח.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- prerequisites -->
+  <section class="section--soft">
+    <div class="container">
+      <span class="eyebrow">כישורים ודברים שצריך</span>
+      <h2>מה צריך כדי להתחיל</h2>
+      <p class="lead">חמישה דברים. חלקם שלהבת כבר מכינה לך מראש — מה שצריך ממך זה בעיקר לפתוח חשבונות משלך, כדי שהבעלות תהיה שלך מההתחלה.</p>
+
+      <div class="grid" style="margin-top:24px;">
+        <div class="prereq">
+          <div class="prereq__icon">&#128230;</div>
+          <h4>חשבון GitHub + הקוד</h4>
+          <p>הבית של הקוד. משם מורידים אותו פעם אחת למחשב, ומשם מקבלים עדכונים.</p>
+        </div>
+        <div class="prereq">
+          <div class="prereq__icon">&#128013;</div>
+          <h4>Python על Windows</h4>
+          <p>"המנוע" שמריץ את הסוכנים ואת הממשק. התקנה חד-פעמית.</p>
+        </div>
+        <div class="prereq">
+          <div class="prereq__icon">&#128273;</div>
+          <h4>מפתחות API</h4>
+          <p>Anthropic (המוח), Airtable (המאגר), Gemini (תמלול), Flashy (מיילים). כל אחד בחשבון שלך.</p>
+        </div>
+        <div class="prereq">
+          <div class="prereq__icon">&#129309;</div>
+          <h4>אליאב ומעיין</h4>
+          <p>העוזרים שלך. מתקינים אותם דרך KAS ומדריך ה-Notion ששלהבת תיתן לך.</p>
+        </div>
+        <div class="prereq">
+          <div class="prereq__icon">&#128451;</div>
+          <h4>בסיס Airtable</h4>
+          <p>המאגר המשותף שכל המערכת מדברת איתו. שלהבת מעבירה אלייך בעלות, או מקימה לך חדש.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- journey -->
+  <section>
+    <div class="container">
+      <span class="eyebrow">לפי הסדר</span>
+      <h2>המסע שלך</h2>
+      <p class="lead">עקבי אחרי הסדר הזה. כל עמוד אומר לך מתי לעבור לבא אחריו.</p>
+
+      <div class="stages" style="margin-top:24px;">
+        <div class="stage" onclick="showPage('air')">
+          <h4>מאפס עד באוויר</h4>
+          <p>המדריך הראשי — המסע השלם: חשבונות, קוד, הרצה על המחשב שלך. <strong>התחילי כאן.</strong></p>
+          <span class="stage__go">&#9664;</span>
+        </div>
+        <div class="stage" onclick="showPage('git')">
+          <h4>Git מאפס</h4>
+          <p>אין לך עדיין את הקוד או לא עבדת עם Git? מכאן מתחילים — חשבון, התקנה, הורדה.</p>
+          <span class="stage__go">&#9664;</span>
+        </div>
+        <div class="stage" onclick="showPage('full')">
+          <h4>המדריך המלא</h4>
+          <p>העמקה: התקנת הסביבה ב-Windows, הרצת הסוכנים, ובדיקה שהכול עובד אצלך.</p>
+          <span class="stage__go">&#9664;</span>
+        </div>
+        <div class="stage" onclick="showPage('prompts')">
+          <h4>פרומפטים לאליאב</h4>
+          <p>שני טקסטים מוכנים להעתקה ל-Claude: אחד להיכרות, ואחד לכל פעם שמשהו לא עובד.</p>
+          <span class="stage__go">&#9664;</span>
+        </div>
+      </div>
+
+      <div class="note note--info" style="margin-top:24px;">
+        <span class="note__icon">&#128221;</span>
+        <div class="note__body">יש עוד מסמך — <strong>ELIAV-PROJECT-HANDOFF.md</strong> — אבל הוא <strong>לאליאב, לא לך</strong>. זה הבריף הטכני שאליאב קורא בעצמו כדי להבין את הפרויקט לעומק. את מוזמנת להציץ, אבל לא חייבת.</div>
+      </div>
+    </div>
+  </section>
+
+</section>
+
+<!-- ============================================================= AIR -->
+<section id="page-air" class="page">
+
+  <header class="page-head">
+    <div class="container">
+      <span class="eyebrow">המדריך הראשי</span>
+      <h1>מאפס עד באוויר</h1>
+      <p>המסמך הזה לוקח אותך מ"אין לי כלום" ועד "המערכת עובדת אצלי במלואה — אני מכינה, מאשרת ושולחת, בדיוק כמו אצל שלהבת". צריך לעקוב לפי הסדר, ובכל מקום שנתקעים — יש את שלהבת (לתשתית) ואת אליאב (לקוד).</p>
+    </div>
+  </header>
+
+  <div class="container page-body">
+
+    <!-- two minutes -->
+    <div class="part">
+      <h3>שתי דקות שיחסכו לך בלבול — מאיזה חלקים המערכת מורכבת</h3>
+      <p>המערכת היא שני דברים שעובדים יחד, וחשוב להבין את ההבדל לפני שמתחילים. <strong>שניהם רצים על המחשב שלך</strong> — בדיוק כמו אצל שלהבת:</p>
+
+      <div class="flow" style="margin-top:20px;">
+        <div class="flow__node flow__node--you">
+          <div class="flow__icon">&#128187;</div>
+          <h4>המחשב שלך</h4>
+          <div class="flow__tags">
+            <span class="flow__tag">הסוכנים מכינים טיוטות</span>
+            <span class="flow__tag">הממשק מציג לך לאישור</span>
+          </div>
+        </div>
+        <div class="flow__link">
+          <span>כותב &#9664;</span>
+          <span>&#9654; קורא</span>
+        </div>
+        <div class="flow__node flow__node--bus">
+          <div class="flow__icon">&#128451;</div>
+          <h4>Airtable</h4>
+          <p>המאגר המשותף</p>
+          <div class="flow__tags">
+            <span class="flow__tag">weekly_topics</span>
+            <span class="flow__tag">drafts</span>
+            <span class="flow__tag">clients</span>
+          </div>
+        </div>
+      </div>
+      <div class="flow__down">&#9660;</div>
+      <div class="flow__banner">בן אדם מאשר ושולח — תמיד</div>
+
+      <ul class="bullets" style="margin-top:20px;">
+        <li><strong>הסוכנים</strong> הם עובדי ה-AI שמכינים את התוכן (meeting-extractor, דוד, ניב, אביגיל). הם רצים על המחשב שלך וכותבים את הטיוטות אל Airtable — מאגר אחד משותף (שירות מקוון בחשבון שלך).</li>
+        <li><strong>הממשק (הדשבורד)</strong> הוא לוח קטן שגם הוא רץ על המחשב שלך. את פותחת אותו בדפדפן בכתובת <code class="ic">http://localhost:8077</code>, הוא קורא מאותו Airtable ומציג לך את כל הטיוטות לאישור. משם מאשרים ושולחים.</li>
+        <li><strong>הכלל שלא משתנה לעולם:</strong> הכול עובד במצב טיוטה בלבד. שום דבר לא נשלח לבד. בן אדם תמיד מאשר ושולח.</li>
+      </ul>
+
+      <div class="note note--tip">
+        <span class="note__icon">&#128161;</span>
+        <div class="note__body"><strong>רק את צריכה את הלוח? מצוין — הוא רץ אצלך, והכול אצלך.</strong> מתישהו תרצי שגם <strong>העובדות</strong> ייכנסו ללוח מהמחשבים שלהן? אז, ורק אז, מעלים את הממשק לכתובת ענן אחת. זה מתואר ב<strong>נספח</strong> שבסוף, ועושים אותו רק כשבאמת צריך — לא עכשיו. הסוכנים בכל מקרה נשארים על המחשב, כי הם מעבדים קבצים כבדים (הקלטות, מדיה).</div>
+      </div>
+      <p style="margin-top:10px;font-weight:700;color:var(--text);">המדריך מחולק לארבעה שלבים, ובסך הכול תשעה צעדים. כל צעד נפתח בלחיצה — ואפשר גם לפתוח את הכול בבת אחת.</p>
+    </div>
+
+    <!-- ===== journey map (overview) ===== -->
+    <div class="jmap">
+      <div class="jmap__p" style="--accent:var(--pink-deep);--accent-mist:var(--pink-mist);" data-jump="ph-a" role="button" tabindex="0" onclick="openPhase('ph-a')">
+        <div class="jmap__k">שלב א</div>
+        <h4>הכנה</h4>
+        <ul><li><b>1</b> מה שלהבת מכינה לך</li><li><b>2</b> החשבונות והמפתחות שלך</li></ul>
+      </div>
+      <div class="jmap__p" style="--accent:var(--teal-deep);--accent-mist:var(--teal-mist);" data-jump="ph-b" role="button" tabindex="0" onclick="openPhase('ph-b')">
+        <div class="jmap__k">שלב ב</div>
+        <h4>התקנה על המחשב</h4>
+        <ul><li><b>3</b> להביא את הקוד</li><li><b>4</b> להתקין את הסביבה</li></ul>
+      </div>
+      <div class="jmap__p" style="--accent:var(--amber-deep);--accent-mist:var(--amber-mist);" data-jump="ph-c" role="button" tabindex="0" onclick="openPhase('ph-c')">
+        <div class="jmap__k">שלב ג</div>
+        <h4>הרצה</h4>
+        <ul><li><b>5</b> להריץ את הממשק</li><li><b>6</b> להפעיל את הסוכנים</li></ul>
+      </div>
+      <div class="jmap__p" style="--accent:var(--green-deep);--accent-mist:var(--green-mist);" data-jump="ph-d" role="button" tabindex="0" onclick="openPhase('ph-d')">
+        <div class="jmap__k">שלב ד</div>
+        <h4>להבין ולתחזק</h4>
+        <ul><li><b>7</b> איך הכול מתחבר</li><li><b>8</b> העוזרים שלך</li><li><b>9</b> לבדוק על אמיתי</li></ul>
+      </div>
+    </div>
+
+    <div class="step-tools">
+      <span>תצוגה:</span>
+      <button onclick="allSteps(true)">פתחי הכול</button>
+      <button onclick="allSteps(false)">סגרי הכול</button>
+    </div>
+
+    <!-- ===== PHASE A ===== -->
+    <div class="phase" id="ph-a" style="--accent:var(--pink-deep);--accent-mist:var(--pink-mist);">
+      <div class="phase__head">
+        <div class="phase__k">א</div>
+        <div class="phase__t"><h3>הכנה</h3><span>מה צריך להיות מוכן לפני שמתחילים</span></div>
+      </div>
+      <div class="phase__steps">
+
+        <div class="step open">
+          <button class="step__head" onclick="toggleStep(this)">
+            <span class="step__num">1</span>
+            <span class="step__meta"><span class="step__title">מה שלהבת מכינה לך מראש</span><span class="step__lead">ארבעה דברים שצריך לוודא שקיבלת לפני שמתחילים</span></span>
+            <span class="step__chev">&#9660;</span>
+          </button>
+          <div class="step__body">
+      <p>לפני שתתחילי, יש כמה דברים ששלהבת מסדרת בשבילך. ודאי שקיבלת את כולם:</p>
+      <ul class="checklist">
+        <li><strong>הגישה לקוד ב-GitHub</strong> — שלהבת מעבירה אלייך את הקוד (מזמינה אותך כשותפה, ואת לוקחת עותק משלך — שלב 3).</li>
+        <li><strong>בסיס ה-Airtable</strong> — את פותחת חשבון Airtable משלך, ושלהבת מעבירה אלייך בעלות על הבסיס הקיים (או מקימה לך חדש בחשבונך).</li>
+        <li><strong>מפתח גישה ל-KAS</strong> + <strong>מדריך ההתקנה ב-Notion</strong> — דרכם תתקיני את אליאב ומעיין (שלב 8).</li>
+        <li><strong>הקישורים והליווי להשגת מפתחות ה-API</strong> — את פותחת חשבונות משלך (Anthropic, Airtable, ובהמשך Gemini), כך שהעלות והבעלות שלך מההתחלה (שלב 2).</li>
+      </ul>
+      <div class="note note--warn">
+        <span class="note__icon">&#9888;&#65039;</span>
+        <div class="note__body">אם חסר משהו מהרשימה — תשאלי את שלהבת לפני שמתחילים. בלי זה חלק מהשלבים ייתקעו.</div>
+      </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <button class="step__head" onclick="toggleStep(this)">
+            <span class="step__num">2</span>
+            <span class="step__meta"><span class="step__title">לפתוח את החשבונות שלך</span><span class="step__lead">חשבון GitHub ומפתחות ה-API — כל אחד על שמך</span></span>
+            <span class="step__chev">&#9660;</span>
+          </button>
+          <div class="step__body">
+      <p>המערכת תרוץ מעכשיו על החשבונות שלך. שני סוגים:</p>
+
+      <h4 style="margin:18px 0 6px;">חשבון GitHub — הבית של הקוד</h4>
+      <p>שם יושב הקוד. אם <strong>אין</strong> לך חשבון או שלא עבדת עם Git בעבר — לכי קודם ל<button class="nav__link" style="padding:2px 10px;color:var(--pink-deep);font-weight:700;" onclick="showPage('git')">Git מאפס</button>, שלוקח אותך מאפס, ואז תחזרי לכאן.</p>
+
+      <h4 style="margin:18px 0 6px;">מפתחות ה-API — הדלק של המערכת</h4>
+      <p>אלה "המפתחות" שמרשים למערכת לדבר עם שירותי ה-AI. את פותחת חשבון משלך לכל אחד, מעתיקה את המפתח, ושומרת בצד (נכניס אותם ל-<code class="ic">.env</code> בשלב 4):</p>
+      <table class="tbl">
+        <thead><tr><th>מפתח</th><th>מאיפה משיגים</th><th>למה משמש</th></tr></thead>
+        <tbody>
+          <tr><td><code>ANTHROPIC_API_KEY</code></td><td><a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a></td><td>המוח שכותב ומחלץ (כל הסוכנים והממשק)</td></tr>
+          <tr><td><code>AIRTABLE_API_KEY</code> + <code>AIRTABLE_BASE_ID</code></td><td>מהבסיס ש-שלהבת העבירה לך</td><td>המאגר המשותף — לב המערכת</td></tr>
+          <tr><td><code>FLASHY_API_KEY</code></td><td>מחשבון Flashy שלך</td><td>שליחת מיילים מתוך הממשק</td></tr>
+          <tr><td><code>GEMINI_API_KEY</code></td><td><a href="https://aistudio.google.com" target="_blank" rel="noopener">aistudio.google.com</a></td><td>תמלול הקלטות פגישה (לסוכנים, שלב 6)</td></tr>
+        </tbody>
+      </table>
+      <div class="note note--warn">
+        <span class="note__icon">&#9888;&#65039;</span>
+        <div class="note__body">שלהבת מלווה אותך איפה משיגים כל מפתח. שמרי אותם במקום בטוח — <strong>לעולם אל תשלחי אותם לאף אחד ואל תעלי אותם ל-GitHub.</strong></div>
+      </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PHASE B ===== -->
+    <div class="phase" id="ph-b" style="--accent:var(--teal-deep);--accent-mist:var(--teal-mist);">
+      <div class="phase__head">
+        <div class="phase__k">ב</div>
+        <div class="phase__t"><h3>התקנה על המחשב</h3><span>הקוד והסביבה — מתקינים פעם אחת</span></div>
+      </div>
+      <div class="phase__steps">
+
+        <div class="step">
+          <button class="step__head" onclick="toggleStep(this)">
+            <span class="step__num">3</span>
+            <span class="step__meta"><span class="step__title">להביא את הקוד אלייך</span><span class="step__lead">להוריד עותק של הקוד למחשב שלך</span></span>
+            <span class="step__chev">&#9660;</span>
+          </button>
+          <div class="step__body">
+      <p>הקוד צריך להיות <strong>על המחשב שלך</strong> — משם רצים גם הסוכנים וגם הממשק.</p>
+      <ol class="bullets">
+        <li><strong>ל-GitHub שלך</strong> — שלהבת מעבירה אלייך את הריפו, או שאת לוקחת עותק משלך ("Fork"). בסוף, ב-GitHub שלך רואים ריפו בשם <code class="ic">pipeline-agents</code>.</li>
+        <li><strong>למחשב שלך</strong> — מורידים עותק מקומי:</li>
+      </ol>
+      <div class="cmd">
+        <button class="cmd__copy" onclick="copyCmd(this)">העתק</button>
+        <pre><code>git clone &lt;כתובת-הריפו-שלך&gt;
+cd pipeline-agents</code></pre>
+      </div>
+      <p>אם זה השלב הראשון שלך עם Git — <button class="nav__link" style="padding:2px 10px;color:var(--pink-deep);font-weight:700;" onclick="showPage('git')">Git מאפס</button> עושה איתך את זה צעד-צעד.</p>
+      <div class="note note--ok">
+        <span class="note__icon">&#9989;</span>
+        <div class="note__body">יש לך עכשיו תיקייה <code class="ic">pipeline-agents</code> עם תיקיות כמו <code class="ic">dashboard</code>, <code class="ic">email-writer</code>, <code class="ic">meeting-extractor</code> — הקוד אצלך.</div>
+      </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <button class="step__head" onclick="toggleStep(this)">
+            <span class="step__num">4</span>
+            <span class="step__meta"><span class="step__title">להתקין את הסביבה על המחשב שלך</span><span class="step__lead">Python, החבילות וקובץ ה-.env — צעד-צעד במדריך המלא</span></span>
+            <span class="step__chev">&#9660;</span>
+          </button>
+          <div class="step__body">
+      <p>זה הבסיס המשותף לממשק ולסוכנים: Python, החבילות, וקובץ ה-<code class="ic">.env</code> עם המפתחות משלב 2. עושים אותו <strong>פעם אחת</strong>, והוא מפורט צעד-צעד ב<button class="nav__link" style="padding:2px 10px;color:var(--pink-deep);font-weight:700;" onclick="showPage('full')">המדריך המלא</button>:</p>
+      <ul class="bullets">
+        <li>התקנת הסביבה ב-Windows (Python + החבילות) — חלק 2 שם.</li>
+        <li>מילוי קובץ ה-<code class="ic">.env</code> עם המפתחות משלב 2 — חלק 2.3 שם.</li>
+      </ul>
+      <div class="note note--info">
+        <span class="note__icon">&#8505;&#65039;</span>
+        <div class="note__body">אותו קובץ <code class="ic">.env</code> משרת גם את הסוכנים וגם את הממשק — ממלאים אותו פעם אחת. הממשק קורא ממנו את מפתחות ה-Airtable אוטומטית.</div>
+      </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PHASE C ===== -->
+    <div class="phase" id="ph-c" style="--accent:var(--amber-deep);--accent-mist:var(--amber-mist);">
+      <div class="phase__head">
+        <div class="phase__k">ג</div>
+        <div class="phase__t"><h3>הרצה</h3><span>מפעילים את הלוח ואת הסוכנים</span></div>
+      </div>
+      <div class="phase__steps">
+
+        <div class="step">
+          <button class="step__head" onclick="toggleStep(this)">
+            <span class="step__num">5</span>
+            <span class="step__meta"><span class="step__title">להריץ את הממשק (הדשבורד) על המחשב שלך</span><span class="step__lead">לפתוח את הלוח שבו מאשרים ושולחים — בכתובת localhost</span></span>
+            <span class="step__chev">&#9660;</span>
+          </button>
+          <div class="step__body">
+      <p>עכשיו פותחים את הלוח שבו את מאשרת ושולחת. הוא רץ על המחשב שלך — אין צורך בכתובת אינטרנט ואין סיסמה (זה המחשב שלך).</p>
+      <ol class="bullets">
+        <li>פתחי את שורת הפקודה בתיקייה <code class="ic">pipeline-agents</code> (עם הסביבה מופעלת, כמו בהרצת הסוכנים).</li>
+        <li>הריצי:</li>
+      </ol>
+      <div class="cmd">
+        <button class="cmd__copy" onclick="copyCmd(this)">העתק</button>
+        <pre><code>uvicorn dashboard.server.app:app --port 8077</code></pre>
+      </div>
+      <ol class="bullets" start="3">
+        <li>פתחי בדפדפן: <a href="http://localhost:8077" target="_blank" rel="noopener">http://localhost:8077</a></li>
+      </ol>
+      <div class="note note--ok">
+        <span class="note__icon">&#9989;</span>
+        <div class="note__body">זה אותו לוח שראית אצל שלהבת: כל הטיוטות לאישור, מסודרות לפי לקוח וערוץ. אם ה-<code class="ic">.env</code> שלך כבר מכיל את מפתחות ה-Airtable — את רואה את הנתונים האמיתיים שלך. (בלי מפתח Airtable הממשק עולה במצב הדגמה, לסיור ראשון.)</div>
+      </div>
+      <div class="note note--info">
+        <span class="note__icon">&#129003;</span>
+        <div class="note__body">כל עוד החלון הזה פתוח — הממשק חי. סוגרים אותו &#8592; הממשק נכבה (פותחים שוב באותה שורה). הכי נוח: חלון אחד לסוכנים, וחלון שני לממשק.</div>
+      </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <button class="step__head" onclick="toggleStep(this)">
+            <span class="step__num">6</span>
+            <span class="step__meta"><span class="step__title">להפעיל את הסוכנים שמכינים את הטיוטות</span><span class="step__lead">הסוכנים כותבים את הטיוטות אל הלוח מעצמם</span></span>
+            <span class="step__chev">&#9660;</span>
+          </button>
+          <div class="step__body">
+      <p>עד עכשיו הקמת את <strong>הבמה</strong> (הממשק). עכשיו מפעילים את <strong>השחקנים</strong> (הסוכנים) שממלאים אותה תוכן. הם רצים על המחשב שלך וכותבים אל Airtable — והדשבורד מתמלא טיוטות מעצמו.</p>
+      <p>ההרצה של הסוכנים מפורטת ב<button class="nav__link" style="padding:2px 10px;color:var(--pink-deep);font-weight:700;" onclick="showPage('full')">המדריך המלא</button> (חלק 5): הרצת ה-meeting-extractor על הקלטת פגישה אמיתית, והרצת הסוכנים שכותבים (דוד / ניב / אביגיל).</p>
+
+      <p style="margin-top:16px;"><strong>הקצב השבועי שייווצר:</strong></p>
+      <div class="chain">
+        <div class="chain__step">הקלטת הפגישה<small>השבועית</small></div>
+        <span class="chain__sep">&#9664;</span>
+        <div class="chain__step">meeting-extractor<small>מחלץ את משימות השבוע</small></div>
+        <span class="chain__sep">&#9664;</span>
+        <div class="chain__step">דוד / ניב / אביגיל<small>כותבים טיוטות</small></div>
+        <span class="chain__sep">&#9664;</span>
+        <div class="chain__step">הטיוטות בדשבורד<small>מסודרות לאישור</small></div>
+        <span class="chain__sep">&#9664;</span>
+        <div class="chain__step">את מאשרת ושולחת<small>בעצמך</small></div>
+      </div>
+
+      <div class="note note--info">
+        <span class="note__icon">&#8505;&#65039;</span>
+        <div class="note__body">הזנת הפגישה קיימת גם <strong>בתוך</strong> הממשק, אבל בשלב הראשון מומלץ להריץ את חילוץ הפגישה מהמחשב שלך — זה המסלול שכבר נבדק. אליאב יעזור לחבר אחרת בהמשך אם תרצי.</div>
+      </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PHASE D ===== -->
+    <div class="phase" id="ph-d" style="--accent:var(--green-deep);--accent-mist:var(--green-mist);">
+      <div class="phase__head">
+        <div class="phase__k">ד</div>
+        <div class="phase__t"><h3>להבין ולתחזק</h3><span>התמונה המלאה, העוזרים, ובדיקה על אמיתי</span></div>
+      </div>
+      <div class="phase__steps">
+
+        <div class="step">
+          <button class="step__head" onclick="toggleStep(this)">
+            <span class="step__num">7</span>
+            <span class="step__meta"><span class="step__title">איך הכול מתחבר (התמונה המלאה)</span><span class="step__lead">המחשב, Airtable והלוח — איך הם מתחברים</span></span>
+            <span class="step__chev">&#9660;</span>
+          </button>
+          <div class="step__body">
+      <div class="flow" style="margin-top:8px;">
+        <div class="flow__node flow__node--you">
+          <div class="flow__icon">&#128187;</div>
+          <h4>המחשב שלך</h4>
+          <div class="flow__tags">
+            <span class="flow__tag">הסוכנים מכינים טיוטות</span>
+            <span class="flow__tag">הממשק מציג, את מאשרת ושולחת</span>
+          </div>
+        </div>
+        <div class="flow__link">
+          <span>כותב &#9664;</span>
+          <span>&#9654; קורא</span>
+        </div>
+        <div class="flow__node flow__node--bus">
+          <div class="flow__icon">&#128451;</div>
+          <h4>Airtable</h4>
+          <p>המאגר המשותף — הגשר</p>
+        </div>
+      </div>
+      <div class="flow__down">&#9660;</div>
+      <div class="flow__banner">בן אדם מאשר ושולח — תמיד (מייל יוצא דרך Flashy)</div>
+
+      <ul class="bullets" style="margin-top:20px;">
+        <li><strong>הסוכנים</strong> ממלאים את Airtable בטיוטות.</li>
+        <li><strong>Airtable</strong> הוא הגשר — מקום אחד שגם הסוכנים וגם הדשבורד מדברים איתו.</li>
+        <li><strong>הדשבורד</strong> מציג את הטיוטות, ומשם מאשרים ושולחים.</li>
+        <li><strong>הכלל הקדוש:</strong> טיוטות בלבד. אף פעם לא נשלח כלום בלי שבן אדם לחץ "אישור".</li>
+      </ul>
+          </div>
+        </div>
+
+        <div class="step">
+          <button class="step__head" onclick="toggleStep(this)">
+            <span class="step__num">8</span>
+            <span class="step__meta"><span class="step__title">העוזרים שלך: אליאב ומעיין</span><span class="step__lead">שני עוזרי AI — לתחזוקה ולבנייה חדשה</span></span>
+            <span class="step__chev">&#9660;</span>
+          </button>
+          <div class="step__body">
+      <p>לא תהיי לבד מול הקוד. שני סוכני AI עוזרים לך <strong>לתחזק ולשפר</strong> את המערכת:</p>
+      <ul class="bullets">
+        <li><strong>אליאב</strong> — עוזר להבין, לתקן ולשפר את הקיים.</li>
+        <li><strong>מעיין</strong> — עוזרת לבנות יכולות חדשות מאפס.</li>
+      </ul>
+      <p>ההתקנה (דרך KAS ומדריך ה-Notion שקיבלת בשלב 1) והשיחה הראשונה איתם מפורטות ב<button class="nav__link" style="padding:2px 10px;color:var(--pink-deep);font-weight:700;" onclick="showPage('full')">המדריך המלא</button> (חלק 4), והטקסטים המוכנים להעתקה ל-Claude נמצאים בעמוד <button class="nav__link" style="padding:2px 10px;color:var(--pink-deep);font-weight:700;" onclick="showPage('prompts')">פרומפטים</button>.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <button class="step__head" onclick="toggleStep(this)">
+            <span class="step__num">9</span>
+            <span class="step__meta"><span class="step__title">לבדוק על אמיתי, ומה עושים כשמשהו נשבר</span><span class="step__lead">לנסות על נתונים אמיתיים — תמיד עם --dry-run קודם</span></span>
+            <span class="step__chev">&#9660;</span>
+          </button>
+          <div class="step__body">
+      <div class="note note--key">
+        <span class="note__icon">&#128273;</span>
+        <div class="note__body"><strong>הדבר הכי חשוב:</strong> המערכת נבנתה ונבדקה על נתוני-דוגמה, אבל <strong>לא</strong> נוסתה מקצה-לקצה על הנתונים האמיתיים שלך. <strong>חלק מהעבודה שלך עכשיו הוא לנסות אותה על דברים אמיתיים</strong> — תמיד עם <code class="ic">--dry-run</code> קודם (מריץ הכול בלי לכתוב כלום). זה נורמלי, וזה בדיוק למה את הבעלים.</div>
+      </div>
+      <ul class="bullets">
+        <li><strong>לבדוק שהסוכנים רצים אצלך</strong> — חלק 5 ב<button class="nav__link" style="padding:2px 10px;color:var(--pink-deep);font-weight:700;" onclick="showPage('full')">המדריך המלא</button>.</li>
+        <li><strong>כשמשהו נשבר או רוצים לשנות</strong> — פתחי את אליאב עם <strong>פרומפט 2</strong>. הכלל שלו (ושלך): קודם להבין, אחר כך לשנות, ותמיד <code class="ic">--dry-run</code> לפני כתיבה אמיתית.</li>
+      </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== appendix (cloud) ===== -->
+    <div class="phase" id="ph-cloud" style="--accent:#9CA3AF;--accent-mist:#F3F4F6;">
+      <span class="eyebrow" style="background:#F3F4F6;color:#6B7280;">נספח &middot; לא חובה, ולא עכשיו</span>
+      <div class="phase__steps" style="margin-top:12px;">
+
+        <div class="step step--muted">
+          <button class="step__head" onclick="toggleStep(this)">
+            <span class="step__num">+</span>
+            <span class="step__meta"><span class="step__title">כשתרצי שגם העובדות ייכנסו (להעלות את הממשק לענן)</span><span class="step__lead">להעלות את הממשק לכתובת אינטרנט אחת עם סיסמת צוות — רק כשבאמת צריך</span></span>
+            <span class="step__chev">&#9660;</span>
+          </button>
+          <div class="step__body">
+      <p>עד כאן הכול רץ על המחשב שלך, ורק את נכנסת ללוח. <strong>ברגע שתרצי שגם העובדות ייכנסו</strong> — מהמחשבים או הטלפונים שלהן — צריך שהממשק יישב בכתובת אינטרנט אחת שכולן מגיעות אליה. הקוד זהה לחלוטין; רק מקום ההרצה משתנה מהמחשב שלך לכתובת ענן.</p>
+
+      <h4 style="margin:18px 0 6px;">א. לפתוח חשבון ענן</h4>
+      <p>מומלץ <strong>Render</strong> (<a href="https://render.com" target="_blank" rel="noopener">render.com</a>) — יש בו שכבה חינמית להתחלה, והוא מתחבר ישירות ל-GitHub שלך. (אפשר גם Railway — אותם שלבים.)</p>
+
+      <h4 style="margin:18px 0 6px;">ב. לקבוע סיסמת צוות</h4>
+      <p>החליטי על <strong>סיסמה אחת</strong> שתחלקי לעובדות. נכניס אותה כמשתנה בשם <code class="ic">DASHBOARD_PASSWORD</code> — וברגע שהוא מוגדר, הממשק דורש כניסה עם הסיסמה. (כשהוא ריק, כמו בהרצה על המחשב שלך, אין כניסה בכלל.)</p>
+
+      <h4 style="margin:18px 0 6px;">ג. לפרסם את הממשק ב-Render</h4>
+      <ol class="bullets">
+        <li><strong>New &rarr; Web Service</strong>, ובחרי את הריפו <code class="ic">pipeline-agents</code> מה-GitHub שלך (Render יבקש להתחבר ל-GitHub — אשרי).</li>
+        <li>במסך ההגדרות מלאי:
+          <div class="cmd" style="margin-top:8px;"><button class="cmd__copy" onclick="copyCmd(this)">העתק</button><pre><code>Build Command:  pip install -r requirements.txt
+Start Command:  uvicorn dashboard.server.app:app --host 0.0.0.0 --port $PORT</code></pre></div>
+        </li>
+        <li>גללי ל-<strong>Environment</strong> והוסיפי את המפתחות (כל אחד כשורה Key/Value) — אותם מפתחות משלב 2, ובנוסף סיסמת הצוות:</li>
+      </ol>
+      <table class="tbl">
+        <thead><tr><th>Key</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td><code>ANTHROPIC_API_KEY</code></td><td>המפתח שלך</td></tr>
+          <tr><td><code>AIRTABLE_API_KEY</code></td><td>המפתח שלך</td></tr>
+          <tr><td><code>AIRTABLE_BASE_ID</code></td><td>מזהה הבסיס שלך</td></tr>
+          <tr><td><code>FLASHY_API_KEY</code></td><td>המפתח שלך</td></tr>
+          <tr><td><code>DASHBOARD_PASSWORD</code></td><td>סיסמת הצוות (זו שתחלקי לעובדות)</td></tr>
+        </tbody>
+      </table>
+      <p>לחצי <strong>Create Web Service</strong>. Render בונה ומעלה (כמה דקות בפעם הראשונה).</p>
+      <div class="note note--ok">
+        <span class="note__icon">&#9989;</span>
+        <div class="note__body">בסוף את מקבלת כתובת כמו <code class="ic">https://ness-dashboard.onrender.com</code>. <strong>זאת הכתובת של המערכת שלך באוויר.</strong></div>
+      </div>
+
+      <h4 style="margin:18px 0 6px;">ד. להיכנס, ולהכניס את העובדות</h4>
+      <ol class="bullets">
+        <li>פתחי את הכתובת שלך. מופיע <strong>מסך כניסה</strong>.</li>
+        <li>הכניסי את <strong>סיסמת הצוות</strong> (<code class="ic">DASHBOARD_PASSWORD</code>). את בפנים.</li>
+        <li>שלחי לעובדות את <strong>אותה כתובת</strong> ואת <strong>אותה סיסמה</strong>. הן פותחות את הקישור, מכניסות את הסיסמה — ונכנסות לאותו לוח בדיוק.</li>
+      </ol>
+      <div class="note note--info">
+        <span class="note__icon">&#128260;</span>
+        <div class="note__body">מרגע זה, כל שינוי שמאשרים ודוחפים ל-GitHub שלך — Render מעלה אותו לכתובת <strong>אוטומטית</strong>.</div>
+      </div>
+      <div class="note note--info">
+        <span class="note__icon">&#128272;</span>
+        <div class="note__body">רוצה לשנות את הסיסמה (או להסיר גישה מעובדת שסיימה)? עדכני את <code class="ic">DASHBOARD_PASSWORD</code> ב-Render — והכניסה הישנה כבר לא תעבוד.</div>
+      </div>
+      <div class="note note--info">
+        <span class="note__icon">&#128164;</span>
+        <div class="note__body">בשכבה החינמית של Render, אם אף אחד לא נכנס לזמן מה, האתר "נרדם" והכניסה הבאה לוקחת חצי דקה לטעון. שדרוג זול מבטל את זה. שלהבת תסביר אם תרצי.</div>
+      </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- stuck -->
+    <div class="part">
+      <h3>אם נתקעת</h3>
+      <ul class="bullets">
+        <li><strong>משהו בקוד / סוכן כותב מוזר?</strong> &#8592; אליאב (פרומפט 2). תוכן מוזר הוא כמעט תמיד חיזוק קובץ הלקוח ב-<code class="ic">client-knowledge/</code>.</li>
+        <li><strong>משהו בתשתית — מפתחות, Airtable, Drive, ובהמשך אירוח בענן?</strong> &#8592; זה האזור שבו שלהבת מלווה אותך. תפני אליה.</li>
+      </ul>
+      <div class="note note--tip">
+        <span class="note__icon">&#128150;</span>
+        <div class="note__body">המערכת הזו שלך עכשיו. את לא צריכה להיות מתכנתת — את צריכה לדעת מה את רוצה, ולתת לאליאב ולמעיין לעזור לך להגיע לשם.</div>
+      </div>
+    </div>
+
+    <div class="pager">
+      <button onclick="showPage('home')">&#9654; בית</button>
+      <button onclick="showPage('git')">Git מאפס &#9664;</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================= FULL -->
+<section id="page-full" class="page">
+
+  <header class="page-head">
+    <div class="container">
+      <span class="eyebrow">העמקה</span>
+      <h1>המדריך המלא</h1>
+      <p>כל מה שצריך כדי להתקין את המערכת על המחשב שלך, להבין איך היא עובדת, ולתחזק אותה בעצמך — צעד אחר צעד.</p>
+    </div>
+  </header>
+
+  <div class="container page-body">
+
+    <div class="part">
+      <div class="note note--info">
+        <span class="note__icon">&#128214;</span>
+        <div class="note__body"><strong>מה בפנים:</strong> חלק 0 — מה שלהבת מכינה &middot; חלק 1 — להביא את הקוד &middot; חלק 2 — להתקין את הסביבה (Windows) &middot; חלק 3 — איך המערכת עובדת &middot; חלק 4 — אליאב ומעיין &middot; חלק 5 — לבדוק שזה עובד &middot; חלק 6 — כשמשהו נשבר.</div>
+      </div>
+    </div>
+
+    <!-- part 0 -->
+    <div class="part">
+      <h3>חלק 0 &middot; מה שלהבת מכינה לך מראש</h3>
+      <p>לפני שתתחילי, כדאי לוודא שקיבלת את כולם:</p>
+      <ul class="checklist">
+        <li><strong>כתובת הריפו ב-GitHub</strong> + הזמנה כשותפה (הריפו פרטי).</li>
+        <li><strong>מפתח גישה ל-KAS</strong> — דרכו תורידי את הסוכנים אליאב ומעיין.</li>
+        <li><strong>גישה למדריך ההתקנה של טירונות סוכנים</strong> ב-Notion (אותו מדריך שדרכו מתחברים ל-KAS).</li>
+        <li><strong>בסיס ה-Airtable</strong> — שלהבת מעבירה אלייך בעלות על הבסיס הקיים (או שתקימי חדש — חלק 2.4).</li>
+        <li><strong>חשבונות ומפתחות API משלך</strong> — Anthropic, Gemini, Airtable (כך שהעלות והבעלות שלך מההתחלה). שלהבת תלווה אותך איפה משיגים כל מפתח (חלק 2.3).</li>
+      </ul>
+      <div class="note note--warn">
+        <span class="note__icon">&#9888;&#65039;</span>
+        <div class="note__body">אם חסר לך משהו מהרשימה — תשאלי את שלהבת לפני שתתחילי. בלעדיהם חלק מהשלבים ייתקעו.</div>
+      </div>
+    </div>
+
+    <!-- part 1 -->
+    <div class="part">
+      <h3>חלק 1 &middot; להביא את הקוד למחשב</h3>
+      <p>הקוד יושב ב-GitHub. צריך להוריד אותו פעם אחת.</p>
+      <ul class="bullets">
+        <li><strong>אם אף פעם לא עבדת עם Git</strong> — לכי קודם ל<button class="nav__link" style="padding:2px 10px;color:var(--pink-deep);font-weight:700;" onclick="showPage('git')">Git מאפס</button>, תחזרי לכאן כשהקוד אצלך.</li>
+        <li><strong>אם כבר יש לך Git</strong> — מתוך התיקייה שבה תרצי שהפרויקט יישב:</li>
+      </ul>
+      <div class="cmd">
+        <button class="cmd__copy" onclick="copyCmd(this)">העתק</button>
+        <pre><code>git clone &lt;כתובת-הריפו-ש-שלהבת-שלחה&gt;
+cd pipeline-agents</code></pre>
+      </div>
+      <div class="note note--ok">
+        <span class="note__icon">&#9989;</span>
+        <div class="note__body">אם יש לך עכשיו תיקייה <code class="ic">pipeline-agents</code> עם תיקיות כמו <code class="ic">_shared</code>, <code class="ic">email-writer</code>, <code class="ic">meeting-extractor</code> — הקוד אצלך.</div>
+      </div>
+    </div>
+
+    <!-- part 2 -->
+    <div class="part">
+      <h3>חלק 2 &middot; להתקין את הסביבה (Windows)</h3>
+
+      <h4 style="margin:18px 0 6px;">2.1 — להתקין Python</h4>
+      <ol class="bullets">
+        <li>היכנסי ל-<a href="https://python.org/downloads" target="_blank" rel="noopener">python.org/downloads</a> והורידי את הגרסה האחרונה ל-Windows.</li>
+        <li>הריצי את המתקין. <strong>חשוב מאוד:</strong> במסך הראשון, סמני &#9989; את התיבה <strong>"Add python.exe to PATH"</strong> לפני שלוחצים Install.</li>
+        <li>לבדוק: פתחי <strong>Command Prompt</strong> (חיפוש ב-Windows: <code class="ic">cmd</code>) והקלידי:</li>
+      </ol>
+      <div class="cmd"><button class="cmd__copy" onclick="copyCmd(this)">העתק</button><pre><code>python --version</code></pre></div>
+      <p>אם חזר <code class="ic">Python 3.xx</code> — מצוין.</p>
+
+      <h4 style="margin:18px 0 6px;">2.2 — ליצור סביבה מבודדת ולהתקין את החבילות</h4>
+      <p>מתוך תיקיית <code class="ic">pipeline-agents</code> (ב-Command Prompt):</p>
+      <div class="cmd"><button class="cmd__copy" onclick="copyCmd(this)">העתק</button><pre><code>python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt</code></pre></div>
+      <ul class="bullets">
+        <li>הפקודה הראשונה יוצרת "ארגז כלים" מבודד לפרויקט.</li>
+        <li>השנייה מפעילה אותו (תראי <code class="ic">(venv)</code> בתחילת השורה).</li>
+        <li>השלישית מתקינה הכול בפקודה אחת.</li>
+      </ul>
+      <div class="note note--info">
+        <span class="note__icon">&#8505;&#65039;</span>
+        <div class="note__body">אם את עובדת ב-<strong>PowerShell</strong> במקום Command Prompt, פקודת ההפעלה היא <code class="ic">venv\Scripts\Activate.ps1</code>.</div>
+      </div>
+
+      <h4 style="margin:18px 0 6px;">2.3 — למלא את המפתחות (.env)</h4>
+      <p>צרי עותק של קובץ הדוגמה:</p>
+      <div class="cmd"><button class="cmd__copy" onclick="copyCmd(this)">העתק</button><pre><code>copy .env.example .env</code></pre></div>
+      <p>פתחי את <code class="ic">.env</code> בעורך טקסט ומלאי את הערכים. <strong>המפתחות החיוניים להתחלה:</strong></p>
+      <table class="tbl">
+        <thead><tr><th>מפתח</th><th>מאיפה משיגים</th><th>למה</th></tr></thead>
+        <tbody>
+          <tr><td><code>ANTHROPIC_API_KEY</code></td><td>console.anthropic.com</td><td>כתיבה + חילוץ (כל הסוכנים)</td></tr>
+          <tr><td><code>AIRTABLE_API_KEY</code> + <code>AIRTABLE_BASE_ID</code></td><td>הבסיס ש-שלהבת נתנה לך</td><td>בסיס הנתונים המשותף</td></tr>
+          <tr><td><code>GEMINI_API_KEY</code></td><td>aistudio.google.com</td><td>תמלול הקלטות + תיוג מדיה</td></tr>
+        </tbody>
+      </table>
+      <div class="note note--info">
+        <span class="note__icon">&#8505;&#65039;</span>
+        <div class="note__body">המפתחות הנוספים (<code class="ic">FLASHY</code>, <code class="ic">TELEGRAM</code>, <code class="ic">GOOGLE_*</code>) נחוצים רק לפיצ'רים מסוימים (שליחת מייל, בוט טלגרם, מדיה מ-Drive). אפשר להשאיר ריקים בהתחלה.</div>
+      </div>
+      <div class="note note--warn">
+        <span class="note__icon">&#9888;&#65039;</span>
+        <div class="note__body"><strong>לעולם אל תשלחי את <code class="ic">.env</code> לאף אחד ואל תעלי אותו ל-GitHub.</strong> הוא מכיל את המפתחות הסודיים שלך. המערכת כבר מוגדרת להתעלם ממנו.</div>
+      </div>
+
+      <h4 style="margin:18px 0 6px;">2.4 — להקים את טבלאות ה-Airtable (פעם אחת)</h4>
+      <p>אם הבסיס עדיין ריק מטבלאות:</p>
+      <div class="cmd"><button class="cmd__copy" onclick="copyCmd(this)">העתק</button><pre><code>python _shared/setup_airtable_tables.py</code></pre></div>
+      <p>זה יוצר את כל הטבלאות שהמערכת צריכה.</p>
+    </div>
+
+    <!-- part 3 -->
+    <div class="part">
+      <h3>חלק 3 &middot; איך המערכת עובדת</h3>
+      <p>המערכת היא חבורה של סוכני AI שחולקים <strong>בסיס נתונים אחד</strong> (Airtable). זה הרעיון כולו:</p>
+
+      <div class="fan" style="margin-top:16px;">
+        <div class="fan__col">
+          <div class="fan__label">ממלאים (Producers)</div>
+          <div class="fan__item">meeting-extractor<small>פגישה שבועית</small></div>
+          <div class="fan__item">drive-media-indexer<small>מדיה מ-Drive</small></div>
+        </div>
+        <span class="fan__sep">&#9664;</span>
+        <div class="fan__bus">Airtable<small>weekly_topics &middot; media &middot; clients</small></div>
+        <span class="fan__sep">&#9664;</span>
+        <div class="fan__col">
+          <div class="fan__label">כותבים (Spokes)</div>
+          <div class="fan__item">ניב<small>סטוריז</small></div>
+          <div class="fan__item">דוד<small>מיילים</small></div>
+          <div class="fan__item">אביגיל<small>וואטסאפ</small></div>
+        </div>
+      </div>
+      <div class="fan__note">&#9660; ואז: את בודקת, מאשרת, ושולחת בעצמך</div>
+
+      <p style="margin-top:24px;"><strong>שני סוגי סוכנים:</strong></p>
+      <ol class="bullets">
+        <li><strong>ממלאים (Producers)</strong> — שמים מידע בבסיס:
+          <ul class="bullets" style="margin-top:8px;">
+            <li><strong>meeting-extractor</strong> — מקבל הקלטה של פגישה שבועית עם לקוח, מתמלל אותה, ומחלץ ממנה את כל המשימות לשבוע (מבצעים, השקות, סטוריז…) לטבלת <code class="ic">weekly_topics</code>.</li>
+            <li><strong>drive-media-indexer</strong> — סורק תיקיית Google Drive של לקוח ומתייג את התמונות/וידאו לטבלת <code class="ic">media_assets</code>.</li>
+          </ul>
+        </li>
+        <li><strong>כותבים (Spokes)</strong> — קוראים מהבסיס וכותבים טיוטות:
+          <ul class="bullets" style="margin-top:8px;">
+            <li><strong>ניב</strong> — בונה סט סטוריז שבועי.</li>
+            <li><strong>דוד</strong> — כותב סדרות מיילים. הוא חי ב-Telegram (ראי <a href="../email-writer/docs/מדריך-לנסיה.md" target="_blank" rel="noopener">המדריך היומיומי שלו</a>).</li>
+            <li><strong>אביגיל</strong> — כותבת הודעות וואטסאפ.</li>
+          </ul>
+        </li>
+      </ol>
+      <div class="note note--key">
+        <span class="note__icon">&#128273;</span>
+        <div class="note__body"><strong>הכלל החשוב:</strong> הכול עובד במצב <strong>טיוטה בלבד</strong>. אף סוכן לא שולח כלום בעצמו. את מאשרת ושולחת ידנית.</div>
+      </div>
+      <div class="note note--info">
+        <span class="note__icon">&#128221;</span>
+        <div class="note__body">רוצה את כל הפרטים הטכניים על כל סוכן? הם בקובץ <strong>ELIAV-PROJECT-HANDOFF.md</strong> — וגם אליאב יסביר לך אותם (חלק 4).</div>
+      </div>
+    </div>
+
+    <!-- part 4 -->
+    <div class="part">
+      <h3>חלק 4 &middot; העוזרים שלך: אליאב ומעיין</h3>
+      <p>לא תהיי לבד מול הקוד. תתקיני שני סוכני AI שעוזרים <strong>לבנות ולתחזק</strong> מערכות כמו שלך — בדיוק אלה שבעזרתם המערכת נבנתה:</p>
+      <ul class="bullets">
+        <li><strong>אליאב</strong> — עוזר לך להבין, לתקן ולשפר את המערכת הקיימת.</li>
+        <li><strong>מעיין</strong> — עוזרת לך לבנות יכולות חדשות מאפס, צעד אחר צעד.</li>
+      </ul>
+      <h4 style="margin:18px 0 6px;">איך מתקינים</h4>
+      <p>זה אותו תהליך בדיוק שתלמידי טירונות סוכנים עברו:</p>
+      <ol class="bullets">
+        <li>פתחי את <strong>מדריך ההתקנה של טירונות סוכנים</strong> ב-Notion (הגישה שקיבלת בחלק 0).</li>
+        <li>עקבי אחרי השלבים של <strong>התחברות ל-KAS והורדת הסוכנים</strong> — עם מפתח הגישה ש-שלהבת נתנה לך.</li>
+        <li><strong>ההבדל היחיד:</strong> במקום הסוכן של הקורס, את מתקינה את <strong>אליאב</strong> ואת <strong>מעיין</strong>.</li>
+        <li>המדריך גם מסביר איך מתקינים את הסוכן ב-Claude — אותו דבר בדיוק.</li>
+      </ol>
+      <h4 style="margin:18px 0 6px;">השיחה הראשונה שלך עם אליאב</h4>
+      <p>כשאליאב מותקן, פתחי את Claude עם תיקיית <code class="ic">pipeline-agents</code>, ותדביקי את <strong>פרומפט 1</strong> מעמוד <button class="nav__link" style="padding:2px 10px;color:var(--pink-deep);font-weight:700;" onclick="showPage('prompts')">פרומפטים</button>. הוא יקרא את כל הפרויקט ויסביר לך אותו במילים שלך, שאלה-שאלה.</p>
+    </div>
+
+    <!-- part 5 -->
+    <div class="part">
+      <h3>חלק 5 &middot; לבדוק שזה עובד (וזה התפקיד שלך)</h3>
+      <div class="note note--key">
+        <span class="note__icon">&#128273;</span>
+        <div class="note__body"><strong>הדבר הכי חשוב במדריך הזה:</strong> המערכת נבנתה ונבדקה על נתוני-דוגמה, אבל <strong>לא</strong> נוסתה מקצה-לקצה על הנתונים האמיתיים שלך, על המחשב שלך. <strong>חלק מהעבודה שלך עכשיו הוא לנסות אותה על דברים אמיתיים ולראות מה קורה.</strong> זה נורמלי, וזה למה את הבעלים — את זו שמכירה את הלקוחות והתוכן.</div>
+      </div>
+
+      <h4 style="margin:18px 0 6px;">בדיקה ראשונה — בלי שום סיכון</h4>
+      <p>הבדיקה הזו לא נוגעת ב-Airtable ולא צריכה הקלטה. היא לוקחת תמלול-דוגמה ומראה שהמוח של המערכת עובד. צריך רק שה-<code class="ic">ANTHROPIC_API_KEY</code> יהיה ממולא. מתוך <code class="ic">pipeline-agents</code> (עם <code class="ic">(venv)</code> פעיל):</p>
+      <div class="cmd"><button class="cmd__copy" onclick="copyCmd(this)">העתק</button><pre><code>python meeting-extractor/scripts/extract_test.py</code></pre></div>
+      <div class="note note--ok">
+        <span class="note__icon">&#9989;</span>
+        <div class="note__body">אם בסוף הפלט מופיע <strong><code class="ic">BUILD VERIFIED</code></strong> — המוח עובד אצלך. זה הניצחון הראשון שלך.</div>
+      </div>
+
+      <h4 style="margin:18px 0 6px;">הבדיקה החשובה — להריץ על הקלטת פגישה אמיתית</h4>
+      <p>זה הלב של ה-meeting-extractor, ונקודת הכניסה של כל המערכת: הוא מקבל <strong>הקלטת פגישה אמיתית</strong>, מתמלל אותה (קול &#8592; טקסט, דרך Gemini), ומחלץ ממנה את משימות השבוע ל-<code class="ic">weekly_topics</code>.</p>
+      <div class="note note--warn">
+        <span class="note__icon">&#9888;&#65039;</span>
+        <div class="note__body"><strong>למה דווקא את חייבת להריץ את זה:</strong> שלב התמלול (קול &#8592; טקסט) נבדק עד היום <strong>רק על תמלול כתוב — אף פעם לא על הקלטת קול אמיתית.</strong> ההרצה הזו היא הפעם הראשונה שהמסלול המלא רץ על קול אמיתי, וזה בדיוק התפקיד שלך לנסות. קחי הקלטה אמיתית של פגישה שבועית עם לקוח (<code class="ic">.m4a</code>, <code class="ic">.mp3</code> וכד') והריצי אותה.</div>
+      </div>
+      <div class="cmd"><button class="cmd__copy" onclick="copyCmd(this)">העתק</button><pre><code>python meeting-extractor/run_once.py &lt;שם-הלקוח&gt; &lt;נתיב-לקובץ-ההקלטה&gt; --dry-run</code></pre></div>
+      <p>הדגל <code class="ic">--dry-run</code> מריץ הכול — כולל התמלול האמיתי — אבל <strong>לא</strong> כותב כלום ל-Airtable. ככה את רואה מה היה נוצר, בלי סיכון.</p>
+      <p>תקראי את מה שיצא ובדקי שני דברים: <strong>(1)</strong> האם התמלול תפס נכון את מה שנאמר? <strong>(2)</strong> האם חולצו המשימות הנכונות? אם כן — תריצי שוב בלי <code class="ic">--dry-run</code> כדי לכתוב באמת. אם התמלול יצא עקום — זה בדיוק סוג הדבר שאליאב יעזור לך להבין ולתקן (פרומפט 2).</p>
+
+      <h4 style="margin:18px 0 6px;">מה לנסות, בקצב שלך</h4>
+      <ul class="bullets">
+        <li>הריצי את כל אחד מהסוכנים פעם אחת עם <code class="ic">--dry-run</code> על לקוח אמיתי.</li>
+        <li>שימי לב במיוחד: האם התוכן <strong>נשמע</strong> כמו הלקוח? אם לא — זה כמעט תמיד עניין של חיזוק קובץ הפרסונה ב-<code class="ic">client-knowledge/</code>, ואליאב יעזור לך עם זה.</li>
+        <li>אל תרגישי שחייבים הכול ביום אחד. סוכן-סוכן.</li>
+      </ul>
+    </div>
+
+    <!-- part 6 -->
+    <div class="part">
+      <h3>חלק 6 &middot; כשמשהו נשבר או שרוצים לשנות</h3>
+      <p>יש לך עכשיו את אליאב בדיוק בשביל זה.</p>
+      <ol class="bullets">
+        <li>פתחי שיחה חדשה עם Claude (עם תיקיית הפרויקט).</li>
+        <li>תדביקי את <strong>פרומפט 2</strong> מעמוד <button class="nav__link" style="padding:2px 10px;color:var(--pink-deep);font-weight:700;" onclick="showPage('prompts')">פרומפטים</button>.</li>
+        <li>מלאי מה קרה, מה ציפית, ואיפה — והוא יאתר, יסביר, ויתקן (אחרי שתאשרי).</li>
+      </ol>
+      <div class="note note--warn">
+        <span class="note__icon">&#9888;&#65039;</span>
+        <div class="note__body">הכלל שלו (ושלך): <strong>קודם להבין, אחר כך לשנות. ותמיד לבדוק עם <code class="ic">--dry-run</code> לפני כתיבה אמיתית.</strong></div>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="part">
+      <h3>אם נתקעת</h3>
+      <ul class="bullets">
+        <li><strong>שגיאה לא ברורה?</strong> תעתיקי אותה במלואה ותשאלי את אליאב (פרומפט 2).</li>
+        <li><strong>הסוכן כותב משהו מוזר?</strong> כנראה צריך לחזק את קובץ הלקוח ב-<code class="ic">client-knowledge/</code> — אליאב יעזור.</li>
+        <li><strong>משהו ברמת תשתית / אירוח / Drive?</strong> זה אזור שבו שלהבת מלווה אותך — תפני אליה.</li>
+      </ul>
+      <div class="note note--tip">
+        <span class="note__icon">&#128150;</span>
+        <div class="note__body">המערכת הזו שלך עכשיו. את לא צריכה להיות מתכנתת — את צריכה לדעת מה את רוצה, ולתת לאליאב ולמעיין לעזור לך להגיע לשם.</div>
+      </div>
+    </div>
+
+    <div class="pager">
+      <button onclick="showPage('git')">&#9654; Git מאפס</button>
+      <button onclick="showPage('prompts')">פרומפטים &#9664;</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================= GIT -->
+<section id="page-git" class="page">
+
+  <header class="page-head">
+    <div class="container">
+      <span class="eyebrow">אם אין לך עדיין את הקוד</span>
+      <h1>Git ו-GitHub מאפס</h1>
+      <p>Git הוא הכלי שמושך את הקוד של המערכת למחשב שלך, ומאפשר לקבל עדכונים מאוחר יותר. צריך אותו פעם אחת כדי להוריד את הפרויקט. מה בפנים: חשבון GitHub &#8592; התקנת Git &#8592; הורדת הפרויקט &#8592; איך לקבל עדכונים.</p>
+    </div>
+  </header>
+
+  <div class="container page-body">
+
+    <div class="part">
+      <h3>האם אני בכלל צריכה את זה?</h3>
+      <p>יש שתי דרכים להביא את הקוד למחשב:</p>
+      <table class="tbl">
+        <thead><tr><th>דרך</th><th>מתי</th><th>יתרון</th><th>חיסרון</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Git (מומלץ)</strong></td><td>אם תרצי גם לקבל עדכונים ולתחזק</td><td>מקבלת עדכונים בפקודה אחת; אליאב יכול לעבוד עם זה</td><td>התקנה חד-פעמית</td></tr>
+          <tr><td><strong>הורדת ZIP</strong></td><td>רק רוצה את הקוד עכשיו, בלי עדכונים</td><td>בלי התקנה</td><td>אין עדכונים; צריך להוריד מחדש בכל שינוי</td></tr>
+        </tbody>
+      </table>
+      <p>מכיוון שאת הבעלים של המערכת ותתחזקי אותה — <strong>כדאי Git.</strong> ההתקנה היא פעם אחת.</p>
+    </div>
+
+    <!-- step 1 -->
+    <div class="part">
+      <h3>שלב 1 &middot; חשבון GitHub</h3>
+      <p>GitHub הוא האתר שבו הקוד מאוחסן.</p>
+      <ol class="bullets">
+        <li>אם לבעלך כבר יש חשבון GitHub — אפשר להשתמש בו, או שתפתחי לעצמך.</li>
+        <li>לפתיחת חשבון: היכנסי ל-<a href="https://github.com" target="_blank" rel="noopener">github.com</a> &#8592; <strong>Sign up</strong> &#8592; אימייל, סיסמה, שם משתמש.</li>
+        <li>אַשרי את האימייל שיישלח אליך.</li>
+      </ol>
+      <div class="note note--warn">
+        <span class="note__icon">&#9888;&#65039;</span>
+        <div class="note__body"><strong>חשוב:</strong> תגידי לשלהבת מה שם המשתמש שלך ב-GitHub. היא תוסיף אותך כשותפה לריפו (הוא <strong>פרטי</strong> — לא חשוף לכולם), ותשלח לך את הכתובת שלו.</div>
+      </div>
+    </div>
+
+    <!-- step 2 -->
+    <div class="part">
+      <h3>שלב 2 &middot; להתקין Git על המחשב</h3>
+      <ol class="bullets">
+        <li>היכנסי ל-<a href="https://git-scm.com" target="_blank" rel="noopener">git-scm.com</a> — הכפתור <strong>Download for Windows</strong> ירד אוטומטית.</li>
+        <li>הריצי את הקובץ שירד (<code class="ic">Git-...-64-bit.exe</code>).</li>
+        <li>במתקין — אפשר ללחוץ <strong>Next</strong> על כל המסכים (ברירות המחדל מצוינות). בסוף <strong>Install</strong> &#8592; <strong>Finish</strong>.</li>
+      </ol>
+      <p><strong>לבדוק שזה עבד:</strong> פתחי את <strong>Command Prompt</strong> (חיפוש ב-Windows: <code class="ic">cmd</code>) והקלידי:</p>
+      <div class="cmd"><button class="cmd__copy" onclick="copyCmd(this)">העתק</button><pre><code>git --version</code></pre></div>
+      <div class="note note--ok">
+        <span class="note__icon">&#9989;</span>
+        <div class="note__body">אם חזר משהו כמו <code class="ic">git version 2.xx.x</code> — הצלחת.</div>
+      </div>
+    </div>
+
+    <!-- step 3 -->
+    <div class="part">
+      <h3>שלב 3 &middot; הגדרה ראשונית (פעם אחת)</h3>
+      <p>ב-Command Prompt, הקלידי (החליפי לשם ולאימייל שלך):</p>
+      <div class="cmd"><button class="cmd__copy" onclick="copyCmd(this)">העתק</button><pre><code>git config --global user.name "Nesya"
+git config --global user.email "your-email@example.com"</code></pre></div>
+      <p>זה רק "חותם" על שינויים בשמך. לא חובה כדי להוריד, אבל כדאי.</p>
+    </div>
+
+    <!-- step 4 -->
+    <div class="part">
+      <h3>שלב 4 &middot; להוריד את הפרויקט למחשב</h3>
+      <ol class="bullets">
+        <li>החליטי איפה הוא יישב. למשל תיקיית המסמכים. ב-Command Prompt:</li>
+      </ol>
+      <div class="cmd"><button class="cmd__copy" onclick="copyCmd(this)">העתק</button><pre><code>cd %USERPROFILE%\Documents</code></pre></div>
+      <ol class="bullets" start="2">
+        <li>שכפלי את הריפו (החליפי בכתובת ש-שלהבת שלחה):</li>
+      </ol>
+      <div class="cmd"><button class="cmd__copy" onclick="copyCmd(this)">העתק</button><pre><code>git clone &lt;כתובת-הריפו-ש-שלהבת-תיתן-לך&gt;</code></pre></div>
+      <ol class="bullets" start="3">
+        <li>ייווצר אצלך תיקייה בשם <code class="ic">pipeline-agents</code>. היכנסי אליה:</li>
+      </ol>
+      <div class="cmd"><button class="cmd__copy" onclick="copyCmd(this)">העתק</button><pre><code>cd pipeline-agents</code></pre></div>
+      <div class="note note--ok">
+        <span class="note__icon">&#127881;</span>
+        <div class="note__body">זהו — כל הקוד אצלך. עכשיו אפשר להמשיך ל<button class="nav__link" style="padding:2px 10px;color:var(--pink-deep);font-weight:700;" onclick="showPage('full')">המדריך המלא</button> להתקנה והפעלה.</div>
+      </div>
+    </div>
+
+    <!-- step 5 -->
+    <div class="part">
+      <h3>שלב 5 &middot; לקבל עדכונים (כשיהיו)</h3>
+      <p>אם שלהבת משפרת משהו ואת רוצה את הגרסה החדשה — מתוך תיקיית <code class="ic">pipeline-agents</code>:</p>
+      <div class="cmd"><button class="cmd__copy" onclick="copyCmd(this)">העתק</button><pre><code>git pull</code></pre></div>
+      <p>זה מושך את כל השינויים החדשים. זהו.</p>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="part">
+      <h3>לא חייבים להיות מומחי Git</h3>
+      <p>אחרי ההתקנה החד-פעמית — <strong>אליאב יכול להריץ בשבילך פקודות Git.</strong> את לא צריכה לזכור אותן בעל-פה. תבקשי ממנו "תמשוך את העדכונים האחרונים" או "תשמור את השינויים שעשינו".</p>
+      <div class="note note--tip">
+        <span class="note__icon">&#128161;</span>
+        <div class="note__body"><strong>רוצה הסבר עם צילומי מסך?</strong> מדריך ההתקנה של טירונות סוכנים (ב-Notion, אותו אחד שדרכו תקבלי גישה לסוכנים) מכסה את GitHub והתקנת Git צעד-אחר-צעד עם תמונות.</div>
+      </div>
+    </div>
+
+    <div class="pager">
+      <button onclick="showPage('air')">&#9654; מאפס עד באוויר</button>
+      <button onclick="showPage('full')">המדריך המלא &#9664;</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================= PROMPTS -->
+<section id="page-prompts" class="page">
+
+  <header class="page-head">
+    <div class="container">
+      <span class="eyebrow">מוכן להעתקה</span>
+      <h1>פרומפטים לאליאב</h1>
+      <p>כאן יש שני פרומפטים שמעתיקים ומדביקים ל-Claude (עם אליאב מותקן). אחד להיכרות ראשונה עם המערכת, ואחד לכל פעם שמשהו לא עובד או שרוצים לשנות משהו.</p>
+    </div>
+  </header>
+
+  <div class="container page-body">
+
+    <div class="part">
+      <div class="note note--info">
+        <span class="note__icon">&#128221;</span>
+        <div class="note__body"><strong>איך משתמשים:</strong> (1) פותחים את Claude Desktop כשתיקיית הפרויקט (<code class="ic">pipeline-agents</code>) פתוחה/מחוברת. (2) לוחצים "העתק את הפרומפט". (3) מדביקים, שולחים — ואליאב ייקח מכאן.</div>
+      </div>
+    </div>
+
+    <!-- prompt 1 -->
+    <div class="part">
+      <h3>פרומפט 1 &middot; היכרות ראשונה (להריץ פעם אחת)</h3>
+      <p>השתמשי בזה בשיחה הראשונה שלך עם אליאב על הפרויקט. הוא יקרא את המערכת ויסביר לך אותה במילים שלך.</p>
+      <div class="prompt">
+        <div class="prompt__head">
+          <span class="prompt__title">פרומפט 1 — היכרות</span>
+          <button class="prompt__copy" onclick="copyPrompt(this)">העתק את הפרומפט</button>
+        </div>
+        <pre>שלום אליאב. אני נסיה. קיבלתי מאחותי שלהבת מערכת תוכן רב-סוכנית בשם
+pipeline-agents, והיא יושבת אצלי בתיקייה הזו. אני הבעלים החדשה שלה ואני
+רוצה ללמוד להפעיל ולתחזק אותה בעצמי.
+
+לפני שאתה עושה משהו — קרא את הקובץ handoff/ELIAV-PROJECT-HANDOFF.md
+ואת README.md בשורש. זו מערכת קיימת ועובדת, אז קודם תבין אותה, אל תבנה
+שום דבר מחדש.
+
+אחרי שקראת, הסבר לי בעברית פשוטה:
+1. מה המערכת עושה, במשפט-שניים.
+2. מי חמשת הסוכנים ומה כל אחד עושה.
+3. מה כבר עובד ומה עדיין לא נבדק על הנתונים האמיתיים שלי.
+4. מה הדבר הראשון שכדאי לי לבדוק כדי לראות שהכל רץ אצלי.
+
+דבר איתי שאלה-שאלה, לא הכל בבת אחת.</pre>
+      </div>
+    </div>
+
+    <!-- prompt 2 -->
+    <div class="part">
+      <h3>פרומפט 2 &middot; תיקון או שינוי (להשתמש בכל פעם)</h3>
+      <p>כשמשהו לא עובד, או כשאת רוצה לשנות משהו במערכת. מלאי את הסוגריים ומחקי אותם.</p>
+      <div class="prompt">
+        <div class="prompt__head">
+          <span class="prompt__title">פרומפט 2 — תיקון / שינוי</span>
+          <button class="prompt__copy" onclick="copyPrompt(this)">העתק את הפרומפט</button>
+        </div>
+        <pre>אני רוצה לתקן/לשנות משהו במערכת pipeline-agents.
+
+מה קורה עכשיו: [תארי מה את רואה — הודעת שגיאה מלאה / תוכן מוזר / משהו לא רץ]
+מה ציפיתי שיקרה: [...]
+איפה זה קרה: [איזה סוכן? איזו פקודה הרצת? צרפי צילום מסך אם יש]
+מה כבר ניסיתי: [אם ניסית משהו — אחרת כתבי "כלום"]
+
+לפני שאתה משנה קוד:
+1. קרא את handoff/ELIAV-PROJECT-HANDOFF.md אם עוד לא קראת.
+2. אתר את הקוד הרלוונטי והסבר לי בעברית מה לדעתך הבעיה ומה הפתרון.
+3. חכה שאאשר — ורק אז תתקן.
+4. אחרי התיקון, תריץ בדיקה עם --dry-run לפני כתיבה אמיתית ל-Airtable.
+
+שמור על ההחלטות הנעולות שבקובץ ההנדאוף. אם השינוי שאני מבקשת סותר אחת
+מהן — תגיד לי לפני שאתה ממשיך.</pre>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- tips -->
+    <div class="part">
+      <h3>טיפים שיגרמו לאליאב לעבוד טוב יותר</h3>
+      <ul class="bullets">
+        <li><strong>כמה שיותר פרטים = תשובה טובה יותר.</strong> "זה לא עובד" קשה לתיקון. "הרצתי <code class="ic">python meeting-extractor/run_once.py studio-orit recording.m4a</code> וקיבלתי את השגיאה הזו [...]" — נותן לאליאב בדיוק מה לתפוס.</li>
+        <li><strong>תמיד תעתיקי את הודעת השגיאה המלאה</strong>, לא תתארי אותה מהזיכרון.</li>
+        <li><strong>צילום מסך עוזר</strong> כשמשהו נראה מוזר במסך.</li>
+        <li><strong>בקשי בדיקה לפני כתיבה.</strong> הדגל <code class="ic">--dry-run</code> מריץ הכול בלי לגעת ב-Airtable — ככה רואים שזה עובד בלי סיכון.</li>
+        <li><strong>אם משהו גדול נשבר</strong> — אל תמשיכי לנסות שוב ושוב. תפתחי שיחה חדשה עם פרומפט 2 ותתארי בדיוק מה קרה.</li>
+      </ul>
+    </div>
+
+    <div class="pager">
+      <button onclick="showPage('full')">&#9654; המדריך המלא</button>
+      <button onclick="showPage('home')">חזרה לבית &#9664;</button>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__logo">NESS</div>
+  <p>חבילת ההעברה &middot; מערכת התוכן הרב-סוכנית &middot; נבנתה במיוחד עבורך</p>
+</footer>
+
+<script>
+  const PAGES = ['home', 'air', 'full', 'git', 'prompts'];
+
+  function showPage(id) {
+    if (!PAGES.includes(id)) id = 'home';
+    PAGES.forEach(function (p) {
+      var el = document.getElementById('page-' + p);
+      if (el) el.classList.toggle('active', p === id);
+    });
+    document.querySelectorAll('.nav__link').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.page === id);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+  }
+
+  function flash(btn, label) {
+    var o = btn.textContent;
+    btn.textContent = label;
+    btn.classList.add('copied');
+    setTimeout(function () { btn.textContent = o; btn.classList.remove('copied'); }, 1600);
+  }
+  function copyCmd(btn) {
+    var c = btn.parentElement.querySelector('code');
+    navigator.clipboard.writeText(c.innerText).then(function () { flash(btn, 'הועתק ✓'); });
+  }
+  function copyPrompt(btn) {
+    var p = btn.closest('.prompt').querySelector('pre');
+    navigator.clipboard.writeText(p.innerText).then(function () { flash(btn, 'הועתק ✓'); });
+  }
+
+  // ---- collapsible stepper (air page) ----
+  function toggleStep(btn) {
+    var s = btn.closest('.step');
+    if (s) s.classList.toggle('open');
+  }
+  function openPhase(id) {
+    var ph = document.getElementById(id);
+    if (!ph) return;
+    ph.querySelectorAll('.step').forEach(function (s) { s.classList.add('open'); });
+    ph.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function allSteps(open) {
+    document.querySelectorAll('#page-air .step').forEach(function (s) { s.classList.toggle('open', open); });
+  }
+  // keyboard support for the journey-map cards
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if ((e.key === 'Enter' || e.key === ' ') && t && t.dataset && t.dataset.jump) {
+      e.preventDefault();
+      openPhase(t.dataset.jump);
+    }
+  });
+
+  // open the page named in the URL hash (so links + refresh work)
+  showPage((location.hash || '#home').slice(1));
+</script>
+
+</body>
+</html>
